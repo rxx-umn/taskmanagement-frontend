@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+### Instruksi Cara Menjalankan App
 
-## Getting Started
+Pastikan Anda sudah menginstall:
 
-First, run the development server:
+- **Node.js** (v18 atau lebih baru)
+- **Python** (v3.8 atau lebih baru)
+- **PostgreSQL** (optional, bisa pakai SQLite)
+- **OpenAI API Key** (untuk chatbot)
 
-```bash
+### 1. Clone Repository Frontend
+
+git clone <repository-url>
+cd task-management-frontend
+
+### 2. Clone Repository Backend
+
+git clone <repository-url>
+cd task-management-backend 
+
+### 3. Backend Setup (Flask)
+
+#### 3.1 Create Virtual Environment
+
+- Buka Terminal
+# Windows
+python -m venv venv
+venv\Scripts\activate (untuk mengaktifkan environment)
+
+# macOS/Linux
+python3 -m venv venv
+source venv/bin/activate
+
+#### 3.2 Install Dependencies
+pip install -r requirements.txt
+
+#### 3.3 Environment Variables
+Buat file .env di root directory backend
+
+# Database Configuration
+DATABASE_URL= postgresql://username:password@localhost:5432/task_management
+
+# JWT Configuration
+JWT_SECRET_KEY=your-super-secret-jwt-key-here-change-this-in-production
+
+# OpenAI Configuration
+OPENAI_API_KEY=sk-your-openai-api-key-here
+
+# Flask Configuration
+FLASK_ENV=development
+FLASK_APP=run.py
+
+#### 3.4 Setup PostgreSQL
+Buka Terminal
+
+# Login ke PostgresSQL
+psql -U postgres
+
+# Buat database
+CREATE DATABASE task_management;
+
+# Keluar dari psql
+\q
+
+### 4. Menjalankan App (Backend)
+cd task-management-backend
+
+# Aktifkan virtual environment
+Windows: venv\Scripts\activate
+macOS/Linux: source venv/bin/activate
+
+# Jalankan file kode setup_db.py di Terminal
+python setup_db.py
+
+**Note: Setelah menjalankan kode ini, maka akan mendapatkan info username dan password untuk digunakan login**
+
+# Jalankan Server
+python run.py
+
+
+#### 4.1 Menjalankan App (Frontend)
+cd task-management-frontend
+
+# Install dependencies jika belum
+npm install
+
+# Jalankan development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5. Cara Kerja Chatbot
+Chatbot dapat menjawab pertanyaan seperti:
+- "Show me all overdue tasks"
+- "How many tasks are completed this week?"
+- "Which tasks are assigned to John?"
+- "What tasks are due today?"
+- "Give me a summary of project progress"
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
